@@ -1,0 +1,11 @@
+{
+  "name": "class15",
+  "version": "1.0.0",
+  "description": "**Session length:** ~2.5–3 hours **Goal of today:** Run JavaScript **outside the browser**. Same language, new runtime: no `document`, no `window`, but files, folders and the operating system are now in reach. You'll learn the event-driven model, the two module systems, npm as a real tool, and the `fs` / `path` / `os` built-ins — then build a **CLI script** that reads a JSON file, filters it, and writes a new one.",
+  "main": "path.js",
+  "scripts": {
+    "dev": "node path.js"
+  },
+  "keywords": [],
+  "type": "commonjs"
+}

@@ -30,6 +30,17 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // get requset by id
+  if (req.url.startsWith("/users") && req.method == "GET") {
+    let split = req.url.split("/");
+    let param = parseInt(split[split.length - 1]);
+
+    let targetData = data.find((d) => d.id == param);
+
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ success: true, data: targetData }));
+  }
+
   // post request
   if (req.url == "/users" && req.method == "POST") {
     let body = "";
@@ -62,6 +73,7 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
+  // delete request
   if (req.url.startsWith("/users") && req.method == "DELETE") {
     console.log(req.url.split("/"));
     let split = req.url.split("/");
@@ -76,7 +88,37 @@ const server = http.createServer(async (req, res) => {
     res.end(JSON.stringify({ success: true }));
   }
 
-  //   res.end("OK");
+  // update request
+  if (req.url.startsWith("/users") && req.method == "PATCH") {
+    let split = req.url.split("/");
+    let param = parseInt(split[split.length - 1]);
+
+    // body data access
+    let body = "";
+    req.on("data", (chunk) => {
+      //   console.log("Chunk", JSON.parse(chunk));
+      body = body + chunk;
+    });
+
+    req.on("end", async () => {
+      let parsedData = JSON.parse(body);
+
+      // array map targeted id match
+      let newData = data.map((d) => {
+        if (d.id == param) {
+          d.name = parsedData.name;
+          return d;
+        } else {
+          return d;
+        }
+      });
+
+      await writeFile(newData);
+    });
+
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ success: true }));
+  }
 });
 
 server.listen(3000, () => {
